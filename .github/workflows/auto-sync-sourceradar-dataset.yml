@@ -1,0 +1,63 @@
+name: Auto-Sync SourceRadar HTS Section 301 & CPSC Dataset
+
+on:
+  schedule:
+    # Mon & Thu 06:45 UTC (20 min after agi-site opc-zero-human-autopilot.yml refresh).
+    - cron: '45 6 * * 1,4'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-sourceradar-dataset
+  cancel-in-progress: false
+
+jobs:
+  sync-and-release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Sync SHA-256 verified dataset from upstream & run selftest
+        run: |
+          python3 sync_from_sourceradar.py --sync
+          python3 sync_from_sourceradar.py --selftest
+
+      - name: Commit updated dataset files if changed
+        run: |
+          set -euo pipefail
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Dataset already up-to-date."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            TAG="$(python3 sync_from_sourceradar.py --print-tag)"
+            git commit -m "chore(dataset): auto-sync US-China HTS Section 301 & CPSC dataset (${TAG})"
+            git push origin HEAD:main
+          fi
+
+      - name: Publish/update tagged CC-BY-4.0 GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TAG="$(python3 sync_from_sourceradar.py --print-tag)"
+          ARCHIVE="/tmp/us-china-hts-section-301-${TAG}.tar.gz"
+          tar -czf "$ARCHIVE" README.md LICENSE datapackage.json datasets/
+          NOTES="Autonomous CC-BY-4.0 US-China HTS Tariff, Section 301 Duty Stack & CPSC Recall Dataset (${TAG}). Interactive calculators & live tariff shock index: https://source.agiscorecard.com/tariff-shock-index.html"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ARCHIVE" datapackage.json --clobber
+          else
+            gh release create "$TAG" "$ARCHIVE" datapackage.json \
+              --title "US-China HTS Section 301 & CPSC Recall Dataset (${TAG})" \
+              --notes "$NOTES"
+          fi
