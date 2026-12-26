@@ -28,6 +28,7 @@ UA = "SourceRadar-Dataset-Mirror-Sync/1.0 (+https://source.agiscorecard.com)"
 EXTRA_OPTIONAL_FILES: tuple[str, ...] = (
     "n8n-tariff-recall-alert.json",
     "templates/n8n/sourceradar-tariff-recall-alert.json",
+    "templates/google-sheets/hts-section-301-ai-audit-3000.csv",
 )
 
 
