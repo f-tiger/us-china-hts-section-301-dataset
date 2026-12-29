@@ -2,9 +2,9 @@
   "profile": "data-package",
   "name": "us-china-hts-section-301-dataset",
   "title": "US-China HTS Tariff, Section 301 Duty Stack & CPSC Recall Dataset",
-  "version": "2026-W52",
-  "generated": "2026-12-21",
-  "homepage": "https://source.agiscorecard.com/tariff-shock-index.html",
+  "version": "2026-W53",
+  "generated": "2026-12-29",
+  "homepage": "https://source.agiscorecard.com/packs",
   "repository": "https://github.com/f-tiger/us-china-hts-section-301-dataset",
   "licenses": [
     {
@@ -49,12 +49,20 @@
       "sha256": "7182d0153ba406b87bf654fa5d39b6ded92d7d28ca6cf8e886b79cccb3cb8fc5"
     },
     {
+      "name": "sample-2026-w53",
+      "path": "datasets/sample-2026-W53.csv",
+      "format": "csv",
+      "description": "Free 10-SKU public sample (sample-2026-W53) with 1688 FOB bands, landed cost, candidate HTS8 & CPSC recalls",
+      "bytes": 2563,
+      "sha256": "7182d0153ba406b87bf654fa5d39b6ded92d7d28ca6cf8e886b79cccb3cb8fc5"
+    },
+    {
       "name": "tariff-history",
       "path": "datasets/tariff-history.csv",
       "format": "csv",
       "description": "Longitudinal weekly tariff & landed-cost tracker across all public categories",
-      "bytes": 7393,
-      "sha256": "49c0c430a8c8f159c3b300da2999e01a305c6baea8a28c27ef63b6818be79dd5"
+      "bytes": 10991,
+      "sha256": "009b54dfc081c0fe2cd9dccece9037f55a5e05449606fccddf46f467b821d15c"
     },
     {
       "name": "duty-stack",

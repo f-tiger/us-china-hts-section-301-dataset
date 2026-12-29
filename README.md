@@ -2,7 +2,7 @@
 
 Open, reproducible **China → US landed-cost & regulatory dataset** maintained weekly by **[SourceRadar (`source.agiscorecard.com`)](https://source.agiscorecard.com)**. Built for Amazon FBA / TikTok Shop importers, supply-chain analysts, and AI research agents verifying **post-IEEPA 2026 US tariff stacks** (HTS base MFN + Section 301 + MPF/HMF, with the `$800` de minimis suspended indefinitely).
 
-- **Latest release**: `2026-W52` (generated `2026-12-21`) | **Covered weeks**: `2026-W51, 2026-W52`
+- **Latest release**: `2026-W53` (generated `2026-12-29`) | **Covered weeks**: `2026-W51, 2026-W52, 2026-W53`
 - **License**: [CC BY 4.0](LICENSE) — free to use, chart, and cite with attribution to `SourceRadar (source.agiscorecard.com)`
 - **Interactive calculator & live rule tracker**: [`source.agiscorecard.com/landed-cost`](https://source.agiscorecard.com/landed-cost) · [`/sourcing-margins`](https://source.agiscorecard.com/sourcing-margins) · [`/import-rule-changes`](https://source.agiscorecard.com/import-rule-changes) · [`/hts`](https://source.agiscorecard.com/hts)
 - **Keyless MCP Server (12 tools for Claude/Cursor/Codex)**: [`source.agiscorecard.com/mcp`](https://source.agiscorecard.com/mcp)
@@ -12,8 +12,8 @@ Open, reproducible **China → US landed-cost & regulatory dataset** maintained 
 
 | File | Description | Source & Cadence |
 | --- | --- | --- |
-| `datasets/sample-2026-W52.csv` | Latest free 10-SKU sample CSV with 1688 FOB bands, est. US tariff %, worst-case landed cost, retail multiple, candidate HTS8 & CPSC recalls | First-party derived public sample (weekly) |
-| `datasets/tariff-history.csv` | Longitudinal tracker (`62` SKU-week rows across `2026-W51, 2026-W52`) tracking tariff % and landed-cost shifts | First-party weekly archive |
+| `datasets/sample-2026-W53.csv` | Latest free 10-SKU sample CSV with 1688 FOB bands, est. US tariff %, worst-case landed cost, retail multiple, candidate HTS8 & CPSC recalls | First-party derived public sample (weekly) |
+| `datasets/tariff-history.csv` | Longitudinal tracker (`93` SKU-week rows across `2026-W51, 2026-W52, 2026-W53`) tracking tariff % and landed-cost shifts | First-party weekly archive |
 | `datasets/duty-stack.json` | `7` active China → US duty rules, MPF/HMF fees, and `4` superseded pre-2026 claims | Dated official sources (`updated 2026-09-16`) |
 | `datasets/s301-ladder.json` | `77` official USITC Chapter 99 subchapter III headings (`7.5%, 10%, 15%, 25%, 50%, 100%` additional duty tiers) | `hts.usitc.gov` REST export (`2026-12-05`) |
 | `datasets/recalls.json` | 365-day CPSC recall keyword hits across `31` product categories (`11` categories with >=1 hit) | `saferproducts.gov` REST API (`2026-12-21`) |
@@ -27,7 +27,7 @@ Open, reproducible **China → US landed-cost & regulatory dataset** maintained 
 2. In Column `H2`, enter `=AI(G2)` and drag/fill across your PO sheet (Google Sheets `Fill with Gemini` processes up to **3,000 cells per request** with clickable cell-level web citations on Google AI Pro/Ultra & Workspace Business/Enterprise Standard/Plus).
 3. Need all 31 verified USITC HTS8 + Section 301 + CPSC recall CSV/JSON benchmarks (`$29`) or a 50-SKU custom catalog compiler (`$39`)? Unlock instantly at [`https://source.agiscorecard.com/packs`](https://source.agiscorecard.com/packs).
 
-## Latest Free 10-SKU Snapshot (`2026-W52`)
+## Latest Free 10-SKU Snapshot (`2026-W53`)
 
 | SKU | Product | Category | Candidate HTS8 | MFN Rate | Est. Total Tariff % | Worst-Case Landed | US Retail | Multiple | CPSC Recalls (365d) | Live Calculator |
 | --- | --- | --- | :---: | :---: | :---: | ---: | :---: | ---: | :---: | --- |
@@ -114,9 +114,9 @@ Full list: `datasets/import-rule-changes.json` and [`source.agiscorecard.com/imp
 ## Citation
 
 ```bibtex
-@dataset{sourceradar_us_china_hts_301_2026_W52,
+@dataset{sourceradar_us_china_hts_301_2026_W53,
   author = {SourceRadar},
-  title = {US-China HTS Tariff, Section 301 Duty Stack and CPSC Recall Dataset (2026-W52)},
+  title = {US-China HTS Tariff, Section 301 Duty Stack and CPSC Recall Dataset (2026-W53)},
   year = {2026},
   url = {https://github.com/f-tiger/us-china-hts-section-301-dataset},
   note = {Canonical interactive calculators at https://source.agiscorecard.com/hts — CC-BY-4.0}
