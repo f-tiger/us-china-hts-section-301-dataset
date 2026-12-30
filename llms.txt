@@ -1,0 +1,11 @@
+# 2026 US-China HTS Section 301, Chapter 99 & CBP Form 7501 Landed-Cost Calculator + Dataset
+
+> Open CC-BY-4.0 weekly USITC HTS dataset paired with an instant 3-line CBP Form 7501 landed-duty & margin simulator across 31 physical import categories (Li-ion 8507.60, Solar, Audio, Apparel, Hardware).
+
+Base URL: https://f-tiger.github.io/us-china-hts-section-301-dataset/
+
+## Core Diagnostics & Benchmarks
+- [Interactive Hub](./index.html): Calculate Stacked 2026 US Section 301 + IEEPA + Base MFN Tariffs & 365d CPSC Recalls
+- [Primary Live Tool](https://source.agiscorecard.com/?utm_source=github_pages&utm_medium=dr85_microsite&utm_campaign=hts_dataset)
+- [Secondary Benchmark / Guide](https://github.com/f-tiger/us-china-hts-section-301-dataset/releases)
+- [Open-Source Repository](https://github.com/f-tiger/us-china-hts-section-301-dataset)
