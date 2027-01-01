@@ -19,7 +19,12 @@ Open, reproducible **China → US landed-cost & regulatory dataset** maintained 
 | `datasets/recalls.json` | 365-day CPSC recall keyword hits across `31` product categories (`11` categories with >=1 hit) | `saferproducts.gov` REST API (`2026-12-21`) |
 | `datasets/import-rule-changes.json` | `26` recent Federal Register documents affecting general US import rules | Federal Register API (`2026-12-21`) |
 | `templates/google-sheets/hts-section-301-ai-audit-3000.csv` | Formula-injection-safe **Google Sheets `Fill with Gemini` & `=AI()` 3,000-SKU bulk tariff triage CSV** (`=AI(G2)` populates up to 3,000 rows per request with clickable cell-level web source citations) | First-party workflow template |
+| `guides/cbp-form-7501-section-301-landed-cost-checklist-2027.md` | **2027-Q1 CBP Form 7501 & Section 301 Landed-Cost Reconciliation Checklist** (6 box-by-box verification steps, superseded IEEPA rules, CPSC recall hits & live calculator links) | First-party importer guide |
 | `datapackage.json` | Frictionless Open Data Package metadata with SHA-256 checksums | Auto-generated |
+
+## CBP Form 7501 Reconciliation & Bulk 3,000-SKU Audit
+
+- **2027-Q1 CBP Form 7501 Landed-Cost Checklist:** [`guides/cbp-form-7501-section-301-landed-cost-checklist-2027.md`](./guides/cbp-form-7501-section-301-landed-cost-checklist-2027.md) — box-by-box HTS8, Chapter 99 Section 301, MPF (`0.3464%`), HMF (`0.125%` ocean), and CPSC recall checks before booking Q1 POs.
 
 ## Bulk 3,000-SKU Audit in Google Sheets (`=AI()` + Web Citations)
 
